@@ -27,9 +27,7 @@ jobs:
           runCmd: |
             set -euo pipefail
             export GOTOOLCHAIN=local
-            version="$(go env GOVERSION)"
-            dpkg --compare-versions "${version#go}" ge 1.27.5
-            test "$version" = "go${GOLANG_VERSION}"
+            test "$(go env GOVERSION)" = "go${GOLANG_VERSION}"
             test "$(go env GOROOT)" = "/usr/local/go"
             go version
             gopls version

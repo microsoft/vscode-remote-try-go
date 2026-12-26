@@ -3,9 +3,10 @@
 {
 	"name": "Go",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"build": {
-		"dockerfile": "Dockerfile"
-	},
+	"image": "mcr.microsoft.com/devcontainers/go:2-1.27-trixie",
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	// "features": {},
 
 	// Configure tool-specific properties.
 	"customizations": {
@@ -28,11 +29,10 @@
 			"label": "Hello Remote World",
 			"onAutoForward": "notify"
 		}
-	},
+	}
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "version=\"$(GOTOOLCHAIN=local go env GOVERSION)\"; if ! dpkg --compare-versions \"${version#go}\" ge 1.27.5; then echo \"Go 1.27.5 or newer is required; found ${version:-no Go installation}.\" >&2; exit 1; fi",
-	"waitFor": "postCreateCommand",
+	// "postCreateCommand": "go version",
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"

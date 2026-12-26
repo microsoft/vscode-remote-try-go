@@ -1,5 +1,10 @@
+# For more details, see https://containers.dev/guide/dependabot
 version: 2
 updates:
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: weekly
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -8,13 +13,4 @@ updates:
       default-days: 7
     groups:
       github-actions:
-        patterns: ["*"]
-  - package-ecosystem: "docker"
-    directory: "/.devcontainer"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    groups:
-      dev-container-images:
         patterns: ["*"]

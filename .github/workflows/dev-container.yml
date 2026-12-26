@@ -1,0 +1,56 @@
+name: Dev Container
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  dev-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and validate Dev Container
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+        with:
+          push: never
+          runCmd: |
+            set -euo pipefail
+            export GOTOOLCHAIN=local
+            version="$(go env GOVERSION)"
+            dpkg --compare-versions "${version#go}" ge 1.27.5
+            test "$(go env GOROOT)" = "/usr/local/go"
+            go version
+            go test ./...
+            go vet ./...
+            go build -o /tmp/vscode-remote-try-go .
+
+            server_log="$(mktemp)"
+            /tmp/vscode-remote-try-go >"$server_log" 2>&1 &
+            server_pid=$!
+            trap 'kill "$server_pid" 2>/dev/null || true; rm -f "$server_log"' EXIT
+
+            for attempt in {1..30}; do
+              if response="$(curl --fail --silent http://127.0.0.1:9000/)"; then
+                test "$response" = "Hello remote world!"
+                exit 0
+              fi
+              if ! kill -0 "$server_pid" 2>/dev/null; then
+                cat "$server_log"
+                exit 1
+              fi
+              sleep 1
+            done
+
+            cat "$server_log"
+            exit 1

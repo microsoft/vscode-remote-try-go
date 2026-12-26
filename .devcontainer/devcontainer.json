@@ -4,9 +4,14 @@
 	"name": "Go",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"image": "mcr.microsoft.com/devcontainers/go:2-1.27-trixie",
+	// Install the latest security-fixed Go 1.27 patch over the version bundled in the image.
+	"features": {
+		"ghcr.io/devcontainers/features/go:1": {
+			"version": "1.27"
+		}
+	},
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
 
 	// Configure tool-specific properties.
 	"customizations": {

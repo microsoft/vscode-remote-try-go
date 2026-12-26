@@ -42,7 +42,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 
 ### Toolchain
 
-This sample uses Go 1.27 on Debian 13 (Trixie), with the Go tools supplied by the image.
+This sample requires Go 1.27.5 or newer on Debian 13 (Trixie). The development container installs the latest Go 1.27 security patch and its tools.
 Run `go test ./...` and `go vet ./...` to check the project, then `go run .` to start the sample.
 
 The server responds with `Hello remote world!` at `http://localhost:9000`.

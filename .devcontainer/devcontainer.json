@@ -34,10 +34,10 @@
 			"label": "Hello Remote World",
 			"onAutoForward": "notify"
 		}
-	}
+	},
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "go version",
+	"postCreateCommand": "version=\"$(GOTOOLCHAIN=local go env GOVERSION)\"; if ! dpkg --compare-versions \"${version#go}\" ge 1.27.5; then echo \"Go 1.27.5 or newer is required; found ${version:-no Go installation}.\" >&2; exit 1; fi",
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"

@@ -3,8 +3,10 @@
 {
 	"name": "Go",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/go:2-1.27-trixie",
-	// Install the latest security-fixed Go 1.27 patch over the version bundled in the image.
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	// Install the latest security-fixed Go 1.27 patch after removing the bundled tree.
 	"features": {
 		"ghcr.io/devcontainers/features/go:1": {
 			"version": "1.27"
@@ -38,6 +40,7 @@
 
 	// Use 'postCreateCommand' to run commands after the container is created.
 	"postCreateCommand": "version=\"$(GOTOOLCHAIN=local go env GOVERSION)\"; if ! dpkg --compare-versions \"${version#go}\" ge 1.27.5; then echo \"Go 1.27.5 or newer is required; found ${version:-no Go installation}.\" >&2; exit 1; fi",
+	"waitFor": "postCreateCommand",
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"

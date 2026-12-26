@@ -44,7 +44,6 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 
 This sample uses Go 1.27 on Debian 13 (Trixie), with the Go toolchain and tools supplied by the MCR Dev Container image.
 Run `go test ./...` and `go vet ./...` to check the project, then `go run .` to start the sample.
-GitHub Actions builds and validates the complete development container for pull requests, updates to `main`, and a weekly scheduled run.
 
 The server responds with `Hello remote world!` at `http://localhost:9000`.
 

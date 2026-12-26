@@ -1,12 +1,14 @@
-FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS go-toolchain
+ARG GO_VERSION=1.27.5
+FROM golang:${GO_VERSION}-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS go-toolchain
 FROM mcr.microsoft.com/devcontainers/go:2-1.27-trixie@sha256:74f45fc4c2abe0de9a9acdb4225ffb3e58e6b28f9af2e209afaa8920a3d3b623
 
+ARG GO_VERSION
 RUN rm -rf /usr/local/go /go/bin
 COPY --from=go-toolchain /usr/local/go /usr/local/go
 
 ENV GOROOT=/usr/local/go \
     GOPATH=/go \
-    GOLANG_VERSION=1.27.5 \
+    GOLANG_VERSION=${GO_VERSION} \
     GOTOOLCHAIN=local \
     PATH=/usr/local/go/bin:/go/bin:${PATH}
 

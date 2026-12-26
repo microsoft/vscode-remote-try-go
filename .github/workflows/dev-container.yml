@@ -29,8 +29,12 @@ jobs:
             export GOTOOLCHAIN=local
             version="$(go env GOVERSION)"
             dpkg --compare-versions "${version#go}" ge 1.27.5
+            test "$version" = "go${GOLANG_VERSION}"
             test "$(go env GOROOT)" = "/usr/local/go"
             go version
+            gopls version
+            dlv version
+            golangci-lint version
             go test ./...
             go vet ./...
             go build -o /tmp/vscode-remote-try-go .

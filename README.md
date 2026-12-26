@@ -42,7 +42,7 @@ Follow these steps to open this sample in a container using the VS Code Dev Cont
 
 ### Toolchain
 
-This sample requires Go 1.27.5 or newer on Debian 13 (Trixie). The development container replaces the bundled Go tree with the latest Go 1.27 security patch and its tools, then verifies the minimum version before connecting.
+This sample requires Go 1.27.5 or newer on Debian 13 (Trixie). The development container copies Go 1.27.5 from the official Go image, rebuilds its tools, then verifies the minimum version before connecting.
 Run `go test ./...` and `go vet ./...` to check the project, then `go run .` to start the sample.
 GitHub Actions builds and validates the complete development container for pull requests, updates to `main`, and a weekly scheduled run.
 

@@ -6,14 +6,6 @@
 	"build": {
 		"dockerfile": "Dockerfile"
 	},
-	// Install the latest security-fixed Go 1.27 patch after removing the bundled tree.
-	"features": {
-		"ghcr.io/devcontainers/features/go:1": {
-			"version": "1.27"
-		}
-	},
-
-	// Features to add to the dev container. More info: https://containers.dev/features.
 
 	// Configure tool-specific properties.
 	"customizations": {

@@ -5,6 +5,11 @@ FROM mcr.microsoft.com/devcontainers/go:2-1.27-trixie@sha256:74f45fc4c2abe0de9a9
 ARG GO_VERSION
 RUN rm -rf /usr/local/go /go/bin
 COPY --from=go-toolchain /usr/local/go /usr/local/go
+RUN actual_version="$(GOTOOLCHAIN=local /usr/local/go/bin/go env GOVERSION)" \
+    && if [ "${actual_version}" != "go${GO_VERSION}" ]; then \
+        echo "Go image digest provides ${actual_version}; expected go${GO_VERSION}. Update GO_VERSION and the digest together." >&2; \
+        exit 1; \
+    fi
 
 ENV GOROOT=/usr/local/go \
     GOPATH=/go \

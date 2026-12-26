@@ -43,7 +43,7 @@ jobs:
             trap 'kill "$server_pid" 2>/dev/null || true; rm -f "$server_log"' EXIT
 
             for attempt in {1..30}; do
-              if response="$(curl --fail --silent http://127.0.0.1:9000/)"; then
+              if response="$(curl --fail --silent --max-time 2 http://127.0.0.1:9000/)"; then
                 test "$response" = "Hello remote world!"
                 exit 0
               fi
